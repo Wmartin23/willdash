@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospital Financial Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Material Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Sidebar toggle -->
+    <button
+      class="sidebar-toggle"
+      aria-label="Toggle sidebar"
+      aria-expanded="true"
+    >
+      <span class="material-icons">menu</span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="material-icons">local_hospital</span>
+        <strong>Financial Nav</strong>
+      </div>
+
+      <ol>
+        <li class="active">
+          <span class="nav-item" data-page="dashboard">
+            <span class="material-icons">dashboard</span>
+            <span class="label">Dashboard</span>
+          </span>
+        </li>
+        <li>
+          <span class="nav-item" data-page="income">
+            <span class="material-icons">bar_chart</span>
+            <span class="label">Income Statement</span>
+          </span>
+        </li>
+        <li>
+          <span class="nav-item" data-page="balance">
+            <span class="material-icons">account_balance</span>
+            <span class="label">Balance Sheet</span>
+          </span>
+        </li>
+        <li>
+          <span class="nav-item" data-page="settings">
+            <span class="material-icons">settings</span>
+            <span class="label">Settings</span>
+          </span>
+        </li>
+      </ol>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content"></main>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
