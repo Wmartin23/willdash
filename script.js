@@ -90,7 +90,7 @@ function loadPage(page) {
       setText("totalRevenue", formatCurrency(totalRevenue));
       if (lastUpdated) {
         const dt = new Date(lastUpdated);
-        setText("lastUpdated", "Last Updated: " + dt.toLocaleString());
+        setText("lastUpdated", "(v1.1) Last Updated: " + dt.toLocaleString());
       }
 
       const exp = await fetchCachedTotalExpenses();
