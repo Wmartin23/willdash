@@ -71,6 +71,23 @@ body.sidebar-collapsed .sidebar-header strong {
   margin: 6px 12px;
   border-radius: 8px;
   cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: rgba(26,188,156,0.2);
+  
+}
+
+.nav-item:hover .material-icons {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.nav-item:hover .label {
+  color: #fff;
+  font-weight: 600;
 }
 
 .sidebar li.active .nav-item {
@@ -182,5 +199,575 @@ body.sidebar-collapsed .sidebar-toggle {
   font-size: 28px;
   font-weight: 700;
   color: var(--sidebar-accent);
+}
+
+/* Clickable card styles */
+.clickable-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.clickable-card:hover {
+  border-color: var(--sidebar-accent);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(26, 188, 156, 0.15);
+}
+
+.card-description {
+  color: #666;
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+.card-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: var(--sidebar-accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.card-link .material-icons {
+  font-size: 18px;
+}
+
+.clickable-card:hover .card-link {
+  color: #16a085;
+}
+
+/* Metric card styles */
+.metric-card .value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.metric-subtext {
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* Row styles */
+.cards-container.first-row,
+.cards-container.second-row,
+.cards-container.third-row {
+  margin-top: 0;
+}
+
+/* Chart Card Styles */
+.revenue-chart-card,
+.expenses-chart-card {
+  grid-column: span 1;
+}
+
+.bar-chart-container {
+  margin-top: 15px;
+}
+
+.bar-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 200px;
+  padding: 20px 10px 10px 10px;
+  background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+  position: relative;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  margin: 0 8px;
+}
+
+.bar-wrapper {
+  height: 150px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+
+.bar {
+  width: 60px;
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.bar-ip {
+  background: linear-gradient(180deg, #1abc9c, #16a085);
+  box-shadow: 0 2px 4px rgba(26, 188, 156, 0.3);
+}
+
+.bar-op {
+  background: linear-gradient(180deg, #3498db, #2980b9);
+  box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+.bar-sb {
+  background: linear-gradient(180deg, #e74c3c, #c0392b);
+  box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+}
+
+.bar-payroll {
+  background: linear-gradient(180deg, #f39c12, #e67e22);
+  box-shadow: 0 2px 4px rgba(243, 156, 18, 0.3);
+}
+
+.bar-nonpayroll {
+  background: linear-gradient(180deg, #9b59b6, #8e44ad);
+  box-shadow: 0 2px 4px rgba(155, 89, 182, 0.3);
+}
+
+.bar-depreciation {
+  background: linear-gradient(180deg, #95a5a6, #7f8c8d);
+  box-shadow: 0 2px 4px rgba(149, 165, 166, 0.3);
+}
+
+.bar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bar-value {
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.bar-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.chart-total {
+  text-align: center;
+  margin-top: 15px;
+  color: var(--sidebar-accent);
+  font-size: 16px;
+}
+
+/* Responsive adjustments for chart cards */
+@media (max-width: 768px) {
+  .revenue-chart-card,
+  .expenses-chart-card {
+    grid-column: span 1;
+  }
+  
+  .bar-chart {
+    height: 160px;
+    padding: 15px 5px 10px 5px;
+  }
+  
+  .bar-wrapper {
+    height: 120px;
+  }
+  
+  .bar {
+    width: 40px;
+  }
+  
+  .bar-value {
+    font-size: 10px;
+  }
+}
+
+/* Income Statement Styles */
+.income-statement-container {
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.statement-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e6ecf5;
+}
+
+.statement-header h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 24px;
+}
+
+.period {
+  color: #666;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e6ecf5;
+  margin-bottom: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.income-statement-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.income-statement-table.trend-table {
+  min-width: 1800px;
+}
+
+.income-statement-table th {
+  background: linear-gradient(90deg, var(--sidebar-bg), #2c5364);
+  color: #fff;
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--sidebar-accent);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.income-statement-table th.line-item {
+  width: 280px;
+  max-width: 280px;
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 11;
+  background: linear-gradient(90deg, var(--sidebar-bg), #2c5364);
+}
+
+.income-statement-table th.month-col {
+  min-width: 110px;
+  text-align: right;
+  font-size: 11px;
+  padding: 8px 6px;
+}
+
+.income-statement-table th.month-col small {
+  display: block;
+  font-size: 9px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.income-statement-table th.latest {
+  background: linear-gradient(90deg, #2c5364, var(--sidebar-accent));
+}
+
+.income-statement-table th.amount,
+.income-statement-table th.percentage,
+.income-statement-table th.budget,
+.income-statement-table th.variance {
+  text-align: right;
+  width: 120px;
+}
+
+.budget {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+  color: #666;
+}
+
+.variance {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+}
+
+.income-statement-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+  font-size: 12px;
+}
+
+.income-statement-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 5;
+  width: 280px;
+  max-width: 280px;
+  padding-left: 12px;
+  word-wrap: break-word;
+}
+
+.income-statement-table tr:hover {
+  background-color: #fafbfc;
+}
+
+.income-statement-table tr:hover td:first-child {
+  background-color: #fafbfc;
+}
+
+.section-header td {
+  background: linear-gradient(90deg, #f7f9fc, #e6ecf5);
+  font-weight: 700;
+  color: var(--ink);
+  padding: 12px;
+  border-top: 2px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+.section-header td:first-child {
+  background: linear-gradient(90deg, #f7f9fc, #e6ecf5);
+}
+
+.indent {
+  padding-left: 32px;
+  position: relative;
+}
+
+.indent:before {
+  content: "•";
+  position: absolute;
+  left: 20px;
+  color: var(--sidebar-accent);
+  font-weight: bold;
+}
+
+.amount {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+  min-width: 90px;
+}
+
+.percentage {
+  text-align: right;
+  font-style: italic;
+  color: #666;
+}
+
+.subtotal td {
+  background: #f8f9fa;
+  border-top: 1px solid #ddd;
+  border-bottom: 2px solid #ddd;
+  font-weight: 600;
+}
+
+.subtotal td:first-child {
+  background: #f8f9fa;
+}
+
+.net-income td,
+.final-total td {
+  background: linear-gradient(90deg, #f0f8ff, #e6f3ff);
+  border-top: 2px solid var(--sidebar-accent);
+  border-bottom: 2px solid var(--sidebar-accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.net-income td:first-child,
+.final-total td:first-child {
+  background: linear-gradient(90deg, #f0f8ff, #e6f3ff);
+}
+
+.positive {
+  color: #27ae60;
+}
+
+.negative {
+  color: #e74c3c;
+}
+
+.statement-footer {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e6ecf5;
+  text-align: center;
+}
+
+.note {
+  color: #666;
+  font-size: 12px;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Balance Sheet Styles */
+.balance-sheet-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.balance-sheet-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 20px 0;
+}
+
+.balance-section {
+  background: #fafbfc;
+  border-radius: 8px;
+  padding: 0;
+  border: 1px solid #e6ecf5;
+}
+
+.balance-sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.balance-sheet-table .section-title {
+  background: linear-gradient(90deg, var(--sidebar-bg), #2c5364);
+  color: #fff;
+  padding: 16px 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  border-bottom: 2px solid var(--sidebar-accent);
+}
+
+.balance-sheet-table th {
+  background: linear-gradient(90deg, #f7f9fc, #e6ecf5);
+  color: var(--ink);
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+}
+
+.balance-sheet-table th.amount {
+  text-align: right;
+}
+
+.balance-sheet-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.balance-sheet-table tr:hover {
+  background-color: #fafbfc;
+}
+
+.subsection-header td {
+  background: linear-gradient(90deg, #f0f4f8, #e1e8ed);
+  font-weight: 700;
+  color: var(--ink);
+  padding: 14px 12px;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  font-size: 13px;
+}
+
+.section-subtotal td {
+  background: #f8f9fa;
+  border-top: 2px solid #ddd;
+  border-bottom: 2px solid #ddd;
+  font-weight: 700;
+  padding: 14px 12px;
+}
+
+.section-total td {
+  background: linear-gradient(90deg, #f0f8ff, #e6f3ff);
+  border-top: 3px solid var(--sidebar-accent);
+  border-bottom: 3px solid var(--sidebar-accent);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 12px;
+  color: var(--ink);
+}
+
+.balance-check {
+  margin: 25px 0;
+  padding: 15px;
+  background: linear-gradient(90deg, #e8f5e8, #f0f8f0);
+  border-radius: 8px;
+  border-left: 4px solid #27ae60;
+}
+
+.balance-verification {
+  text-align: center;
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.balance-verification span {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .balance-sheet-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .income-statement-table,
+  .balance-sheet-table {
+    font-size: 12px;
+  }
+  
+  .income-statement-table th,
+  .income-statement-table td,
+  .balance-sheet-table th,
+  .balance-sheet-table td {
+    padding: 8px 6px;
+  }
+  
+  .indent {
+    padding-left: 20px;
+  }
+  
+  .indent:before {
+    left: 12px;
+  }
+  
+  .balance-sheet-container {
+    padding: 20px 15px;
+  }
+  
+  .section-title {
+    font-size: 14px !important;
+  }
 }
 
